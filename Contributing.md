@@ -15,6 +15,7 @@ brew install libtool
 
 git clone https://github.com/ShinCurry/aria2
 cd aria2
+git checkout lib-for-maria 
 
 export PATH="$PATH:/usr/local/opt/gettext/bin"
 autoreconf -i
