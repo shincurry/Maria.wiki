@@ -36,3 +36,5 @@ cp /usr/local/include/aria2/aria2.h ./
 ```
 
 接下来应该就可以在 Xcode 里编译运行 Maria 了。
+
+如果怎么都无法编译生成 libaria2，可以直接使用 Release 里提供的文件 `libaria2-xxx-maria.zip`。
