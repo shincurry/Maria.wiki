@@ -1,7 +1,7 @@
 克隆这个仓库，如果需要开发新功能，请新开一个分支。
 
 ```
-git clone https://github.com/ShinCurry/Maria.git
+git clone https://github.com/shincurry/Maria.git
 ```
 
 
@@ -13,7 +13,7 @@ brew install autoconf
 brew install automake
 brew install libtool
 
-git clone https://github.com/ShinCurry/aria2
+git clone https://github.com/shincurry/aria2
 cd aria2
 git checkout lib-for-maria 
 
@@ -30,7 +30,7 @@ sudo make install
 cd path/to/your/projectdir/Aria2Core/
 
 cp /usr/local/lib/libaria2.0.dylib ./Frameworks/libaria2-1.28.0-maria.dylib
-install_name_tool -id "@loader_path/Frameworks/libaria2-1.28.0-maria.dylib" ./Frameworks/libaria2-1.28.0-maria.dylib
+install_name_tool -id "@executable_path/../Frameworks/libaria2-1.28.0-maria.dylib" ./Frameworks/libaria2-1.28.0-maria.dylib
 
 cp /usr/local/include/aria2/aria2.h ./
 ```
