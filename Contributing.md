@@ -9,28 +9,32 @@ git clone https://github.com/shincurry/Maria.git
 
 ``` Shell
 # 在编译之前你需要先安装一些依赖包
-brew install autoconf
-brew install automake
-brew install libtool
+brew install libtool automake autoconf-archive pkg-config gettext
+
+(
+# 强行将 gettext 加入到系统环境变量
+brew link gettext --force
+# 或者每次编译之前执行
+export PATH="/usr/local/opt/gettext/bin:$PATH"
+)
 
 git clone https://github.com/shincurry/aria2
 cd aria2
 git checkout lib-for-maria 
 
-export PATH="$PATH:/usr/local/opt/gettext/bin"
 autoreconf -i
 ./configure --enable-libaria2
 sudo make
 sudo make install
 ```
 
-如果编译安装成功，你应该能在 `/usr/local/lib/` 和 `/usr/local/include/aria2/` 目录下找到相应的文件。然后将相应文件拷贝到 Maria 工程子目录 `/Aria2Core` 下：
+如果编译安装成功，你应该能在 `/usr/local/lib/` 和 `/usr/local/include/aria2/` 目录下找到相应的文件。然后将相应文件拷贝到 Maria 工程子目录 `/Aria2Core` 下（更新：Aria2Core 现在被单独独立成一个项目 https://github.com/shincurry/Aria2Core）：
 
 ```Shell
 cd path/to/your/projectdir/Aria2Core/
 
-cp /usr/local/lib/libaria2.0.dylib ./Frameworks/libaria2-1.28.0-maria.dylib
-install_name_tool -id "@executable_path/../Frameworks/libaria2-1.28.0-maria.dylib" ./Frameworks/libaria2-1.28.0-maria.dylib
+cp /usr/local/lib/libaria2.dylib ./Frameworks/libaria2-1.34.0-maria.dylib
+install_name_tool -id "@executable_path/../Frameworks/libaria2-1.34.0-maria.dylib" ./Frameworks/libaria2-1.34.0-maria.dylib
 
 cp /usr/local/include/aria2/aria2.h ./
 ```
